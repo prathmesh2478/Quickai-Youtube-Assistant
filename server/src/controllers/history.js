@@ -1,4 +1,4 @@
-import { TextContent, ImageTask, ResumeFeedback } from '../models/Creation.js'; // Adjust paths
+import { TextContent, ImageTask, ResumeFeedback } from '../models/Creation.js';
 import StudySession from '../models/StudySession.js';
 import ChatHistory from "../models/ChatHistory.js"
 
@@ -7,6 +7,13 @@ export const getCategoryHistory = async (req, res) => {
         const userId = req.user.id;
         const { type } = req.params;
 
+        // Helper: get chat histories for the user by joining through StudySession
+        const getUserChatHistories = async (uid) => {
+            const sessions = await StudySession.find({ userId: uid }).select('_id').lean();
+            const sessionIds = sessions.map(s => s._id);
+            return ChatHistory.find({ sessionId: { $in: sessionIds } }).lean();
+        };
+
         // 1. Handle the "All" category request
         if (type === 'all') {
             const [text, image, document, youtube, chat] = await Promise.all([
@@ -14,7 +21,7 @@ export const getCategoryHistory = async (req, res) => {
                 ImageTask.find({ userId }).lean(),
                 ResumeFeedback.find({ userId }).lean(),
                 StudySession.find({ userId }).lean(),
-                ChatHistory.find({ userId }).lean()
+                getUserChatHistories(userId)
             ]);
 
             // Combine arrays, tag them, and sort newest first
@@ -45,7 +52,7 @@ export const getCategoryHistory = async (req, res) => {
                 data = await StudySession.find({ userId }).sort({ createdAt: -1 }).lean();
                 break;
             case 'chat': 
-                data = await ChatHistory.find({ userId }).sort({ createdAt: -1 }).lean(); break;
+                data = await getUserChatHistories(userId); break;
             default:
                 return res.status(400).json({ success: false, message: "Invalid category" });
         }

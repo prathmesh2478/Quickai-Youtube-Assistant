@@ -10,7 +10,8 @@ import {
   Scissors,
   SquarePen,
   Users,
-  PlaySquare // Added for the new YouTube feature
+  PlaySquare,
+  Activity
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 
@@ -29,6 +30,7 @@ const Sidebar = ({ sidebar, setSidebar }) => {
     { to: "/ai/remove-object", label: "Remove Object", Icon: Scissors },
     { to: "/ai/review-resume", label: "Review Resume", Icon: FileText },
     { to: "/ai/community", label: "Community", Icon: Users },
+    { to: "/ai/evaluations", label: "AI Metrics", Icon: Activity },
   ];
 
   // Helper to generate a consistent avatar 

@@ -6,20 +6,25 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node server.js",
-    "server": "nodemon server.js"
+    "server": "nodemon server.js",
+    "worker": "node src/workers/jobWorker.js",
+    "worker:dev": "nodemon src/workers/jobWorker.js"
   },
   "author": "",
   "license": "ISC",
   "description": "",
   "dependencies": {
+    "@google/genai": "^2.26.0",
     "@google/generative-ai": "^0.24.1",
     "axios": "^1.13.6",
     "bcrypt": "^6.0.0",
+    "bullmq": "^6.3.11",
     "cloudinary": "^2.9.0",
     "cors": "^2.8.6",
     "dotenv": "^17.3.1",
     "express": "^5.2.1",
     "express-rate-limit": "^8.3.0",
+    "ioredis": "^6.0.0",
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.7.3",
     "multer": "^2.1.1",
@@ -27,6 +32,7 @@
     "pdf-lib": "^1.17.1",
     "pdf-parser": "^1.0.5",
     "unpdf": "^1.4.0",
+    "uuid": "^14.0.2",
     "youtube-transcript-plus": "^1.2.0"
   },
   "devDependencies": {

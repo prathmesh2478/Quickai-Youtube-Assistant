@@ -153,7 +153,7 @@ chrome.runtime.onInstalled.addListener((details) => {
   if (details.reason === 'install') {
     // Show welcome page
     chrome.tabs.create({ 
-      url: 'https://github.com/your-repo/quickai'
+      url: 'https://github.com/prathmesh2478/Quickai-Youtube-Assistant'
     });
   }
 });

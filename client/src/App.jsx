@@ -22,6 +22,7 @@ import RemoveBackground from './pages/RemoveBackground';
 import RemoveObject from './pages/RemoveObject';
 import ReviewResume from './pages/ReviewResume';
 import StudySessions from './pages/StudySessions';
+import EvaluationDashboard from './pages/EvaluationDashboard';
 
 const App = () => {
   const { user } = useAuth();
@@ -65,6 +66,7 @@ const App = () => {
           <Route path="remove-background" element={<RemoveBackground />} />
           <Route path="remove-object" element={<RemoveObject />} />
           <Route path="review-resume" element={<ReviewResume />} />
+          <Route path="evaluations" element={<EvaluationDashboard />} />
           
           {/* Catch-all for inside the dashboard (redirects back to main dashboard) */}
           <Route path="*" element={<Navigate to="/ai" replace />} />
