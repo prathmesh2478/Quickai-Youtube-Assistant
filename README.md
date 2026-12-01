@@ -464,3 +464,6 @@ Step 2: Deploy your Node.js backend to a cloud provider (e.g., Render) and ensur
 Step 3: Deploy your Vite React frontend to a global CDN (e.g., Vercel or Netlify).
 
 Step 4: Create high-quality architecture diagrams and write a comprehensive README.md to finalize this as a premium portfolio piece.
+
+
+7M6SVK
